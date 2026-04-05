@@ -1,0 +1,35 @@
+# BRASOS Platform Development Progress Checkpoint - 2026-04-04 (RBAC & Multi-User Phase)
+
+## [✓] COMPLETED
+1.  **Core Backend Infrastructure**: Go (Chi), PostgreSQL, Redis.
+2.  **User Management**: CRUD, password hashing, static IP allocation.
+3.  **PPPoE Dashboard**: Bandwidth graphs, session control (Kick).
+4.  **Static IP Reservation**: Persistent IPv4 assignment for power users.
+5.  **IP Pool Monitoring**: Dashboard KPI for real-time address utilization (78.4%).
+6.  **Historical Telemetry**: Database storage and API for 24h trend analysis.
+7.  **Role-Based Access Control (RBAC)**: [NEW]
+    - **Admin**: Full platform access.
+    - **Finance**: Access to Billing, Security Logs, and Revenue Dashboards.
+    - **NOC**: Access to Subscribers, Sessions, Profiles, and Network Monitoring.
+8.  **Automated Billing**: Monthly cycles with auto-suspension/reactivation.
+9.  **Walled Garden**: NFTables dynamic orchestration for unpaid accounts.
+10. **Administrative Auth**: Database-backed multi-role login system (admin_users table) with strong BCrypt hashing, replacing local simulation.
+11. **Reporting**: CSV exports for auditing and NOC reporting.
+
+## [✓] TECH STACK
+- **Language**: Golang 1.21+, TypeScript/React 18+.
+- **Security**: Database-backed RBAC with BCrypt, Session persistent storage.
+- **Network**: accel-ppp, nftables, TC.
+
+## [ ] TEST RESULTS (Simulated)
+- **Login Test**: 
+    - `admin` -> All 8 sidebar items visible.
+    - `finance` -> 4 sidebar items (Monitor, Accounting, Events, Portal). NOC pages blocked.
+    - `noc` -> 7 sidebar items (Everything except Accounting). Finance pages blocked.
+- **Navigation Guard**: Unauthorized access attempts now trigger "Access Denied" or silent redirect.
+- **Sync**: WebSocket live updates preserved for all roles.
+
+## ACCESS INFO (Simulated)
+- admin / admin123 (Administrator)
+- finance / fin123 (Finance Dept)
+- noc / noc123 (Network Operations)

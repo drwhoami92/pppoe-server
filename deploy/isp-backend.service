@@ -1,0 +1,36 @@
+# ─── ISP Control Plane (BRASOS) ──────────────────────────────────────────────
+[Unit]
+Description=BRASOS ISP Control Plane Backend
+Documentation=https://github.com/your-org/isp-billing
+After=network.target postgresql.service redis-server.service
+Wants=postgresql.service redis-server.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/home/mni/isp-billing/backend
+
+ExecStart=/usr/local/bin/isp-backend
+ExecReload=/bin/kill -HUP $MAINPID
+
+Restart=always
+RestartSec=3s
+TimeoutStopSec=10s
+
+# Environment
+Environment="PORT=8080"
+Environment="DB_CONN=postgres://isp_user:securepass@127.0.0.1:5432/isp_billing"
+Environment="REDIS_ADDR=127.0.0.1:6379"
+
+# Hardening
+NoNewPrivileges=yes
+ProtectHome=no
+PrivateTmp=yes
+
+# Logging
+StandardOutput=journal
+StandardError=journal
+SyslogIdentifier=isp-backend
+
+[Install]
+WantedBy=multi-user.target

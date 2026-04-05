@@ -1,0 +1,16 @@
+# Example configuration for /etc/freeradius/3.0/mods-config/files/authorize
+# This acts as a fallback or static authorization if PostgreSQL (rlm_sql) fails
+
+# 1. Admin/Static User with 100Mbps dedicated shape
+"john_doe" Cleartext-Password := "secure123"
+    Framed-IP-Address = 10.20.10.10,
+    Framed-Route = "10.20.10.10/32",
+    Filter-Id = "100000",             # accel-ppp takes this directly into shaper (in kbps)
+    Session-Timeout = 86400,
+    Framed-MTU = 1492
+
+# 2. Dynamic Pool User with Burst (50M/50M)
+"mni" Cleartext-Password := "testpass"
+    Framed-Pool = "POOL_DYNAMIC",
+    Filter-Id = "50000",
+    Acct-Interim-Interval = 60
